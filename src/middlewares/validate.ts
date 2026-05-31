@@ -14,15 +14,15 @@ export const validate =
     try {
       if (schema.body) req.body = schema.body.parse(req.body);
       if (schema.query) req.query = schema.query.parse(req.query) as typeof req.query;
-      if (schema.params) req.params = schema.params.parse(req.params);
+      if (schema.params) {
+        const parsed = schema.params.parse(req.params) as Record<string, string>;
+        req.params = parsed;
+      }
       next();
     } catch (err: unknown) {
-      // Zod 4 — .issues (was .errors in v3)
       const zodErr = err as { issues?: Array<{ path: string[]; message: string }> };
       if (zodErr.issues) {
-        const message = zodErr.issues
-          .map((e) => `${e.path.join('.')}: ${e.message}`)
-          .join(', ');
+        const message = zodErr.issues.map((e) => `${e.path.join('.')}: ${e.message}`).join(', ');
         sendBadRequest(res, 'Validation failed', message);
         return;
       }

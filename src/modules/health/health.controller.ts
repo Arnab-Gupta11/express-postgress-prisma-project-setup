@@ -5,12 +5,31 @@ import { prisma } from '@/lib/prisma';
 import { logger } from '@/lib/logger';
 import { env } from '@/config/env';
 
+// Response time tracking
+const responseTimes: number[] = [];
+
+export function trackResponseTime(ms: number): void {
+  responseTimes.push(ms);
+  if (responseTimes.length > 100) responseTimes.shift(); // keep last 100
+}
+
+function getAvgResponseTime(): string {
+  if (responseTimes.length === 0) return 'N/A';
+  const avg = responseTimes.reduce((a, b) => a + b, 0) / responseTimes.length;
+  return `${Math.round(avg)}ms`;
+}
+
+function formatBytes(bytes: number): string {
+  return `${Math.round(bytes / 1024 / 1024)}MB`;
+}
+
 const check = asyncHandler(async (_req: Request, res: Response): Promise<void> => {
   sendSuccess(res, {
     status: 'ok',
     env: env.NODE_ENV,
     timestamp: new Date().toISOString(),
     uptime: process.uptime(),
+    nodeVersion: process.version,
   });
 });
 
@@ -24,4 +43,18 @@ const dbCheck = asyncHandler(async (_req: Request, res: Response): Promise<void>
   }
 });
 
-export const healthController = { check, dbCheck };
+const runtimeStats = asyncHandler(async (_req: Request, res: Response): Promise<void> => {
+  const mem = process.memoryUsage();
+  sendSuccess(res, {
+    memUsed: formatBytes(mem.heapUsed),
+    memTotal: formatBytes(mem.heapTotal),
+    rss: formatBytes(mem.rss),
+    avgResponseTime: getAvgResponseTime(),
+    uptime: process.uptime(),
+    nodeVersion: process.version,
+    platform: process.platform,
+    pid: process.pid,
+  });
+});
+
+export const healthController = { check, dbCheck, runtimeStats };

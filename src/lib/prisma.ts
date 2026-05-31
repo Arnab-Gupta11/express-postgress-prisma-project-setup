@@ -3,9 +3,6 @@ import { PrismaNeon } from '@prisma/adapter-neon';
 import { env } from '@/config/env';
 import { logger } from '@/lib/logger';
 
-// @prisma/adapter-neon এ সব bundled আছে
-// আলাদা করে @neondatabase/serverless বা ws install করতে হবে না
-
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
