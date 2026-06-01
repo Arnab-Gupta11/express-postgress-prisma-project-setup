@@ -6,7 +6,6 @@ export default defineConfig({
   target: "esnext",
   outDir: "dist",
   
-  // 🔥 ফিক্স: এটি ইএসএম ফরম্যাটের ফাইলকেও জাস্ট '.js' এক্সটেনশন দিয়ে সেভ করবে
   outExtension() {
     return {
       js: `.js`,
