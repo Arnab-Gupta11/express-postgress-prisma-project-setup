@@ -4,9 +4,10 @@
   "description": "Industry-grade Express + TypeScript + Prisma 7 + NeonDB boilerplate",
   "main": "dist/index.js",
   "packageManager": "pnpm@9.0.0",
+  "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "tsup src/index.ts --format cjs --dts --out-dir dist",
+    "build": "tsup",
     "start": "node dist/index.js",
     "lint": "eslint src --ext .ts",
     "lint:fix": "eslint src --ext .ts --fix",
@@ -39,6 +40,7 @@
     "pino": "^9.6.0",
     "pino-http": "^10.5.0",
     "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-dist": "^5.32.6",
     "swagger-ui-express": "^5.0.1",
     "zod": "^4.4.3"
   },
@@ -53,6 +55,7 @@
     "@types/pg": "^8.20.0",
     "@types/supertest": "^6.0.3",
     "@types/swagger-jsdoc": "^6.0.4",
+    "@types/swagger-ui-dist": "^3.30.6",
     "@types/swagger-ui-express": "^4.1.8",
     "@typescript-eslint/eslint-plugin": "^8.19.1",
     "@typescript-eslint/parser": "^8.19.1",
@@ -72,10 +75,10 @@
     "typescript": "^5.9.3"
   },
   "lint-staged": {
-  "src/**/*.ts": [
-    "eslint --fix --max-warnings=0",
-    "prettier --write"
-  ]
+    "src/**/*.ts": [
+      "eslint --fix --max-warnings=0",
+      "prettier --write"
+    ]
   },
   "engines": {
     "node": ">=20.0.0"

@@ -18,7 +18,7 @@ const options: swaggerJsdoc.Options = {
       {
         url:
           env.NODE_ENV === 'production'
-            ? 'https://your-app.vercel.app'
+            ? 'https://test-postgress.vercel.app'
             : `http://localhost:${env.PORT}`,
         description: env.NODE_ENV === 'production' ? 'Production' : 'Development',
       },
