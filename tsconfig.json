@@ -1,12 +1,12 @@
 {
   "compilerOptions": {
     "target": "ESNext",
+    "types": ["node"],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "lib": ["ES2022"],
     "outDir": "./dist",
     "rootDir": "./src",
-    "types": ["node"],
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
@@ -20,14 +20,15 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@/prisma-client": ["./generated/prisma"]
     }
   },
   "include": ["src/**/*"],
   "exclude": [
     "node_modules",
     "dist",
-    "src/generated/**",
+    "generated",
     "src/**/__tests__/**",
     "src/**/*.test.ts",
     "src/**/*.spec.ts"

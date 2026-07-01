@@ -1,7 +1,7 @@
-import { createApp } from './app';
 import { env } from '@/config/env';
 import { logger } from '@/lib/logger';
 import { prisma } from '@/lib/prisma';
+import { createApp } from './app';
 
 const app = createApp();
 
@@ -14,6 +14,9 @@ async function main(): Promise<void> {
     logger.info(`📍 Environment: ${env.NODE_ENV}`);
     logger.info(`📡 API: http://localhost:${env.PORT}/api/${env.API_VERSION}`);
   });
+
+  console.log(process.env.DATABASE_URL);
+  console.log(env.DATABASE_URL);
 
   // ── Graceful Shutdown ──────────────────────────────────
   const shutdown = async (signal: string): Promise<void> => {

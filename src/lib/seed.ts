@@ -1,6 +1,6 @@
-import { PrismaClient } from '../src/generated/prisma';
+// 👈 আপনার তৈরি করা কাস্টম প্রিজমা ইনস্ট্যান্সটি ইমপোর্ট করুন
 
-const prisma = new PrismaClient();
+import { prisma } from './prisma';
 
 async function main(): Promise<void> {
   console.log('🌱 Seeding database...');
@@ -22,5 +22,10 @@ async function main(): Promise<void> {
 }
 
 main()
-  .catch(console.error)
-  .finally(() => prisma.$disconnect());
+  .catch((error) => {
+    console.error('❌ Seed error:', error);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });

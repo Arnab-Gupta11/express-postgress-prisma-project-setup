@@ -1,10 +1,11 @@
 import type { Request, Response, NextFunction } from 'express';
 import { ZodError } from 'zod';
-import { Prisma } from '@/generated/prisma';
+
 import { AppError } from '@/utils/errors';
 import { sendError } from '@/utils/response';
 import { logger } from '@/lib/logger';
 import { env } from '@/config/env';
+import { Prisma } from '@/prisma-client';
 
 export const errorHandler = (
   err: Error,

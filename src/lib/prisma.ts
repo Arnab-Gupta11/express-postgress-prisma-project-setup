@@ -1,16 +1,21 @@
-import { PrismaClient } from '@/generated/prisma';
-import { PrismaNeon } from '@prisma/adapter-neon';
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { env } from '@/config/env';
 import { logger } from '@/lib/logger';
+
+import { PrismaClient } from '@/prisma-client';
+import { PrismaNeon } from '@prisma/adapter-neon';
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
 
 function createPrismaClient(): PrismaClient {
-  const adapter = new PrismaNeon({
-    connectionString: env.DATABASE_URL,
-  });
+  console.log('Database Url===========>', env.DATABASE_URL);
+  // const pool = new Pool({ connectionString: env.DATABASE_URL });
+  // const adapter = new PrismaPg(pool);
+  const adapter = new PrismaNeon({ connectionString: process.env.DATABASE_URL });
+
+  // console.log("=======Pool Option========>", pool.options);
 
   return new PrismaClient({
     adapter,
@@ -28,8 +33,7 @@ function createPrismaClient(): PrismaClient {
 export const prisma = globalForPrisma.prisma ?? createPrismaClient();
 
 if (env.NODE_ENV === 'development') {
-  // @ts-expect-error — prisma.$on exists at runtime
-  prisma.$on('query', (e: { query: string; duration: number }) => {
+  (prisma as any).$on('query', (e: { query: string; duration: number }) => {
     logger.debug({ query: e.query, duration: `${e.duration}ms` }, 'DB Query');
   });
 }
@@ -37,14 +41,3 @@ if (env.NODE_ENV === 'development') {
 if (env.NODE_ENV !== 'production') {
   globalForPrisma.prisma = prisma;
 }
-
-// import "dotenv/config";
-// import { PrismaPg } from "@prisma/adapter-pg";
-// import { PrismaClient } from "../generated/prisma/client";
-
-// const connectionString = `${process.env.DATABASE_URL}`;
-
-// const adapter = new PrismaPg({ connectionString });
-// const prisma = new PrismaClient({ adapter });
-
-// export { prisma };
