@@ -23,11 +23,11 @@ export default {
   },
   helpUrl: '\n❌ COMMIT FAILED! Follow the format: <type>: <lowercase-message>\n\n' +
     '📌 Available Types:\n' +
-    '  • feat     (New feature)       • fix    (Bug fix)\n' +
-    '  • docs     (Documentation)     • style  (Formatting, semi-colons)\n' +
+    '  • feat     (New feature)        • fix    (Bug fix)\n' +
+    '  • docs     (Documentation)      • style  (Formatting, semi-colons)\n' +
     '  • refactor (Code restructuring) • test   (Adding/fixing tests)\n' +
-    '  • chore    (Build/deps/tools)  • perf   (Performance improve)\n' +
-    '  • ci       (CI config/scripts) • revert (Undo previous commit)\n\n' +
-    '⚠️ Rules: Subject MUST be lowercase and max 100 characters.\n' +
+    '  • chore    (Build/deps/tools)   • perf   (Performance improve)\n' +
+    '  • ci       (CI config/scripts)  • revert (Undo previous commit)\n\n' +
+    '⚠️  Rules: Subject MUST be lowercase and max 100 characters.\n' +
     '👉 Example: git commit -m "feat: add user authentication"\n',
 };
